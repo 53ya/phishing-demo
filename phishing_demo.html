@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天職発見！性格診断</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        img.hero {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background-color: #eee;
+            height: 200px;
+            object-fit: cover;
+        }
+        h1 {
+            font-size: 20px;
+            color: #ff5a5f;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #0095f6;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            width: 80%;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        .warning-box {
+            background-color: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .warning-box h2 {
+            color: #f44336;
+            font-size: 22px;
+            margin-top: 0;
+        }
+        .warning-text {
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="screen1" class="screen active">
+        <div style="background:#ffcccb; width:100%; height:200px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; color:#fff; margin-bottom:15px;">
+            就活適性テスト
+        </div>
+        <h1>たった1分でわかる！<br>あなたにぴったりの「天職」</h1>
+        <p>10,000人以上の先輩が利用した性格診断で、あなたの本当の強みを見つけましょう。</p>
+        <button class="btn" onclick="showScreen('screen2')">今すぐ診断を始める（無料）</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <h2>診断完了！</h2>
+        <p>あなたの診断結果が出ました。<br>結果を見るには、無料のアカウント登録が必要です。</p>
+        
+        <div class="form-container">
+            <div class="input-group">
+                <label>氏名</label>
+                <input type="text" placeholder="例: 情報 太郎" id="nameInput">
+            </div>
+            <div class="input-group">
+                <label>メールアドレス</label>
+                <input type="email" placeholder="example@test.com">
+            </div>
+            <div class="input-group">
+                <label>パスワード (ほかのサイトと同じものは避けてください)</label>
+                <input type="password" placeholder="パスワードを入力">
+            </div>
+            <button class="btn" onclick="showScreen('screen3')">登録して結果を見る</button>
+        </div>
+        <p style="font-size: 10px; color: #aaa;">※登録をポチッとしても実際には送信されません。</p>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div class="warning-box">
+            <h2>🚨 警告 🚨<br>フィッシング詐欺の<br>模擬体験です</h2>
+            <p class="warning-text">もしこれが実際の悪質サイトだった場合、たった今入力した「名前」「メールアドレス」「パスワード」が詐欺グループに送信されていました。</p>
+            <p>SNSの魅力的な広告や「診断結果を見るため」といった言葉は、個人情報を引き出すための罠（ソーシャルエンジニアリング）かもしれません。</p>
+            <button class="btn" style="background-color:#4CAF50;" onclick="showScreen('screen1')">最初の画面に戻る</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showScreen(screenId) {
+        // すべての画面を非表示にする
+        document.querySelectorAll('.screen').forEach(function(screen) {
+            screen.classList.remove('active');
+        });
+        // 指定された画面だけを表示する
+        document.getElementById(screenId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
